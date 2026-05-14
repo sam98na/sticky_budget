@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "StickyBudget"
+rootProject.name = "SimpleBudget"
 include(":app")
  

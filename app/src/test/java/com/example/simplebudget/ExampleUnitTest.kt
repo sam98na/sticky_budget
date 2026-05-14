@@ -1,4 +1,4 @@
-package com.example.stickybudget
+package com.example.simplebudget
 
 import org.junit.Test
 

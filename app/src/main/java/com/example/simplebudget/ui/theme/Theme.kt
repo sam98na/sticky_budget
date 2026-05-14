@@ -1,16 +1,19 @@
-package com.example.stickybudget.ui.theme
+﻿package com.example.simplebudget.ui.theme
 
-import android.app.Activity
 import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import com.example.simplebudget.ui.DarkBudgetPalette
+import com.example.simplebudget.ui.DimBudgetPalette
+import com.example.simplebudget.ui.LightBudgetPalette
+import com.example.simplebudget.ui.LocalBudgetPalette
 
 private val DarkColorScheme = darkColorScheme(
     primary = LedgerGreen80,
@@ -25,6 +28,22 @@ private val DarkColorScheme = darkColorScheme(
     onBackground = Color(0xFFE7EEE4),
     onSurface = Color(0xFFE7EEE4),
     onSurfaceVariant = Color(0xFFC5D0C3)
+)
+
+private val DimColorScheme = darkColorScheme(
+    primary = LedgerGreen80,
+    secondary = SlateBlue80,
+    tertiary = ReceiptGold80,
+    background = Color(0xFF2E2C28),
+    surface = Color(0xFF3A3834),
+    surfaceVariant = Color(0xFF4A4742),
+    onPrimary = Color(0xFF0E2113),
+    onSecondary = Color(0xFF15222B),
+    onTertiary = Color(0xFF2B2100),
+    onBackground = Color(0xFFE8E4DD),
+    onSurface = Color(0xFFE8E4DD),
+    onSurfaceVariant = Color(0xFFC8C4BC),
+    outline = Color(0xFF7E7B75)
 )
 
 private val LightColorScheme = lightColorScheme(
@@ -50,25 +69,35 @@ private val LightColorScheme = lightColorScheme(
 )
 
 @Composable
-fun StickyBudgetTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
+internal fun SimpleBudgetTheme(
+    appearanceMode: AppearanceMode = AppearanceMode.Light,
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+            when (appearanceMode) {
+                AppearanceMode.Light -> dynamicLightColorScheme(context)
+                AppearanceMode.Dim, AppearanceMode.Dark -> dynamicDarkColorScheme(context)
+            }
         }
-
-        darkTheme -> DarkColorScheme
+        appearanceMode == AppearanceMode.Dark -> DarkColorScheme
+        appearanceMode == AppearanceMode.Dim -> DimColorScheme
         else -> LightColorScheme
     }
 
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
+    val budgetPalette = when (appearanceMode) {
+        AppearanceMode.Light -> LightBudgetPalette
+        AppearanceMode.Dim -> DimBudgetPalette
+        AppearanceMode.Dark -> DarkBudgetPalette
+    }
+
+    CompositionLocalProvider(LocalBudgetPalette provides budgetPalette) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = Typography,
+            content = content
+        )
+    }
 }

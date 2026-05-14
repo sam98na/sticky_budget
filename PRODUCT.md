@@ -6,11 +6,11 @@ product
 
 ## Users
 
-StickyBudget is for individuals and students managing everyday personal spending. Users are trying to understand what is left, enter expenses quickly, and build better budgeting habits without feeling judged or overwhelmed.
+SimpleBudget is for individuals and students managing everyday personal spending. Users are trying to understand what is left, enter expenses quickly, and build better budgeting habits without feeling judged or overwhelmed.
 
 ## Product Purpose
 
-StickyBudget helps people keep a simple monthly budget visible and actionable. Success means a user can see where money is going, know what is safe to spend, and record spending with minimal friction.
+SimpleBudget helps people keep a simple monthly budget visible and actionable. Success means a user can see where money is going, know what is safe to spend, and record spending with minimal friction.
 
 ## Brand Personality
 

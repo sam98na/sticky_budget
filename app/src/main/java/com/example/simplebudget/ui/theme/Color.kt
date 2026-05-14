@@ -1,4 +1,4 @@
-package com.example.stickybudget.ui.theme
+package com.example.simplebudget.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
